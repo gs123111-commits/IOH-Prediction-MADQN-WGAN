@@ -25,16 +25,20 @@ non-invasive monitoring and anesthesia data, using a 1-min observation window an
 
 ## Data
 
-Place one CSV file per surgical case in `data/raw/`. The file name (without `.csv`) is used as the case ID.
+The de-identified dataset of 516 surgical cases is included in `data/raw/` (`1.csv` … `516.csv`), one CSV file per case.
+The file name (without `.csv`) is used as the case ID.
+Patient identifiers were removed, and the date was removed from the timestamp, so `Time` holds only the time of day (HH:MM:SS).
 Each file contains 3-second records with these columns:
 
 ```
+Time         # time of day (HH:MM:SS); not used by the models
 NIBP_SBP, NIBP_MBP, NIBP_DBP,
 PROPOFOL_CP, PROPOFOL_CE, PROPOFOL_CT, PROPOFOL_RATE, PROPOFOL_VOL,
 REMIFENTANIL_CP, REMIFENTANIL_CE, REMIFENTANIL_CT, REMIFENTANIL_RATE, REMIFENTANIL_VOL,
 AMB_PRES, ETCO2, PLETH_SPO2, HR, MV, PIP, CO2, COMPLIANCE,
 EVENT        # surgical phase 0-4
 Hypotension  # 1 if MAP < 65 mmHg for at least 1 min, else 0
+Hypertension, label  # stored in the source files; not used by the models
 ```
 
 `data/splits.json` lists the case IDs in the training (361), validation (52) and test (103) sets.
